@@ -1,46 +1,80 @@
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar color="primary">
     <ion-title>Conversor de Moedas</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <!-- Moeda de origem -->
-  <ion-item>
-    <ion-label position="floating">De (USD)</ion-label>
-    <ion-input [(ngModel)]="fromCurrency"></ion-input>
-  </ion-item>
+  <form (ngSubmit)="convertCurrency()" #currencyForm="ngForm">
 
-  <!-- Moeda de destino -->
-  <ion-item>
-    <ion-label position="floating">Para (BRL)</ion-label>
-    <ion-input [(ngModel)]="toCurrency"></ion-input>
-  </ion-item>
+    <!-- Moeda de origem -->
+    <ion-item>
+      <ion-label position="floating">Moeda de origem</ion-label>
+      <ion-input
+        [(ngModel)]="fromCurrency"
+        name="fromCurrency"
+        required
+        placeholder="Ex: USD"
+        autocomplete="off">
+      </ion-input>
+    </ion-item>
 
-  <!-- Valor -->
-  <ion-item>
-    <ion-label position="floating">Valor</ion-label>
-    <ion-input type="number" [(ngModel)]="amount"></ion-input>
-  </ion-item>
+    <!-- Moeda de destino -->
+    <ion-item>
+      <ion-label position="floating">Moeda de destino</ion-label>
+      <ion-input
+        [(ngModel)]="toCurrency"
+        name="toCurrency"
+        required
+        placeholder="Ex: BRL"
+        autocomplete="off">
+      </ion-input>
+    </ion-item>
 
-  <!-- Botão de conversão -->
-  <ion-button expand="block" (click)="convertCurrency()" [disabled]="loading">
-    Converter
-  </ion-button>
+    <!-- Valor -->
+    <ion-item>
+      <ion-label position="floating">Valor</ion-label>
+      <ion-input
+        type="number"
+        [(ngModel)]="amount"
+        name="amount"
+        required
+        min="0.01"
+        placeholder="Digite o valor">
+      </ion-input>
+    </ion-item>
 
-  <!-- Loader -->
-  <div class="ion-text-center ion-padding" *ngIf="loading">
-    <ion-spinner></ion-spinner>
-  </div>
+    <!-- Botão de conversão -->
+    <ion-button
+      expand="block"
+      type="submit"
+      [disabled]="loading || !currencyForm.form.valid">
+      Converter
+    </ion-button>
 
-  <!-- Erro -->
-  <div *ngIf="error" class="ion-padding">
-    <ion-text color="danger">{{ error }}</ion-text>
-  </div>
+    <!-- Loader -->
+    <div class="ion-text-center ion-padding" *ngIf="loading">
+      <ion-spinner name="dots"></ion-spinner>
+      <p>Convertendo...</p>
+    </div>
 
-  <!-- Resultado -->
-  <div *ngIf="result !== undefined" class="ion-padding ion-text-center">
-    <h2>Resultado: {{ result | number:'1.2-2' }}</h2>
-    <p>Taxa usada: {{ rate }}</p>
-  </div>
+    <!-- Erro -->
+    <ion-text color="danger" *ngIf="error" class="ion-padding">
+      {{ error }}
+    </ion-text>
+
+    <!-- Resultado -->
+    <div *ngIf="result" class="ion-padding ion-text-center">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Resultado</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <h2>{{ result | number:'1.2-2' }} {{ toCurrency }}</h2>
+          <p>Taxa de câmbio: {{ rate }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </form>
 </ion-content>
